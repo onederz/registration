@@ -1,0 +1,326 @@
+
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+        body {
+            font-family: "Montserrat", sans-serif;
+        }
+
+        input {
+            font-family: "Montserrat", sans-serif;
+            font-size: 1.1em;
+        }
+
+        p {
+            line-height: 1.4;
+        }
+        #registrationForm {
+            padding: 10px;
+        }
+
+        .logo {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+        }
+
+        .logo img {
+            width: 120px;
+        }
+
+        #signature-pad {
+            border: 2px solid #000;
+            border-radius: 5px;
+            width: 300px;
+            height: 120px;
+            cursor: crosshair;
+        }
+        
+        button {
+            margin-top: 10px;
+            padding: 5px 15px;
+            border: none;
+            background: #333;
+            color: #fff;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #555;
+        }
+
+        .form-guest {
+            display: flex;
+            margin: 10px 0;
+        }
+
+        .form-guest label {
+            width: 30%;
+            max-width: 200px;
+            padding: 10px;
+        }
+
+        .form-guest input {
+            width: 70%;
+            padding: 5px;
+            font-size: 1.1em;
+            border: none;
+            border-bottom: 1px dotted rgba(105, 105, 105, 0.664);
+            background: #ebf2f5;
+        }
+
+        .regulation p{
+            font-size: 0.85em;
+        }
+
+        .regulation strong{
+            font-size: 1.2em;
+        }
+
+        .regulations {
+            background: #4a697e;
+            padding: 10px;
+            color: white;
+        }
+
+        .agree-law {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .agree-text {
+            display: flex;
+            width: 50%;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .staff-enter {
+            border-top: 1px dotted black;
+            margin: 20px 0 0 0;
+        }
+
+        .check-box {
+            margin-top: 10px;
+            display: flex;
+            gap: 50px;
+        }
+
+        .room-type {
+            display: flex;
+            margin: 20px 0;
+        }
+
+        .room-type input {
+            padding: 10px;
+            width: 245px;
+            text-align: center;
+        }
+
+        .room-type .number-of-guest, .room-type .number-of-night {
+            width: 155px;
+        }
+
+        .room-type .nog {
+            margin-left: 17px;
+        }
+
+        .room-price {
+            display: flex;
+            gap: 12px;
+        }
+
+        .room-price > div > div {
+            display: flex;
+            align-items: center;
+        }
+
+        .room-price label {
+            width: 250px;
+        }
+
+        .room-price input {
+            width: 150px;
+            padding: 10px;
+            font-size: 1.2em;
+            border: none;
+            outline: none;     
+            background: transparent;
+        }
+
+        .under-line {
+            border-bottom: 1px solid black;
+        }
+
+        .room-price .tp {
+            display: flex;
+            align-items: center;
+            width: 20px;
+            font-weight: 800;
+            font-size: 1.2em;
+        }
+
+        .room-price .total-price {
+            border: 1px solid black;
+            padding: 30px 10px;
+            margin-left: 7px;
+            width: 150px;
+            text-align: center;
+        }
+
+        .room-price span {
+            font-size: 1.2em;
+        }
+
+        .room-price .deposit {
+            width: 70px;
+            font-size: 1.2em;
+        }
+
+        .room-price .total-key {
+            width: 50px;
+            font-size: 1.2em;
+            text-align: center;
+            padding: 0;
+        }
+
+        .room-price .key-price {
+            width: 70px;
+            font-size: 1.2em;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        .arrow-total {
+            position: relative;
+            width: 20px;
+            height: 100px;
+            background: #000;
+            clip-path: polygon(0 0, 0 0, 100% 50%, 0 100%, 0 100%);
+        }
+
+        .paypent {
+            margin: 20px 0;
+            display: flex;
+            justify-content: end;
+        }
+
+        .paypent > div {
+            display: flex;
+            gap: 20px;
+        }
+
+        .paypent > div > div {
+            display: flex;
+            align-items: center;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            width: 97%;
+            margin: 0 auto;
+            height: 180px;
+            border: 2px solid black;
+            padding: 10px;
+            gap: 20px;
+        }
+
+        .detail .line1 div, .line2 {
+            margin: 15px 0;
+        }
+        
+        .line2 input {
+            border: none;
+            border-bottom: 1px solid black;
+            width: 100px;
+        }
+
+        .line3 {
+            border-left: 2px solid black;
+            width: 150px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .line3 label {
+            font-size: 1.2em;
+        }
+
+        .line3 input {
+            width: 150px;
+            padding: 40px 0;
+            border: none;
+            text-align: center;
+            border-bottom: 1px solid black;
+        }
+
+        #check-in-time-display {
+            width: 150px;
+            text-align: center;
+            font-size: 1em;
+            padding: 5px;
+            border: none;
+        }
+
+        /* Styles for the download button */
+        #downloadBtn {
+            display: none;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            position: fixed;
+            top: 0;
+            z-index: 99999;
+        }
+        
+        #downloadBtn:hover {
+            background-color: #45a049;
+        }
+
+        
+        
+        /* Modal for image preview */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+        }
+        
+        .modal-content {
+            display: block;
+            margin: auto;
+            max-width: 90%;
+            max-height: 90%;
+            margin-top: 50px;
+        }
+        
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .guest-info {
+            position: relative;
+        }
+
+
+        
+
+        

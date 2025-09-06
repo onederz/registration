@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onederz Siem Reap Registration Form</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Add html2canvas library -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <!-- Add jsPDF library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <form id="registrationForm">
+        <div class="res-form">
+      <div class="guest-info">
+      <div class="logo"><img src="Onederz Siem Reap Logo.jpg" alt="Onederz Logo"></div>
+      <h3>REGISTRATION FORM</h3>
+      <h4>GUEST'S INFORMATION</h4>
+        <div class="form-guest">
+            <label for="GuestName">Booking Name (Full):</label>
+            <input type="text" id="GuestName" name="fname" value="">
+        </div>
+        <div class="form-guest">
+            <label for="Email">Email:</label>
+            <input type="email" id="Email" name="email" value="">
+        </div>
+        <div class="form-guest">
+            <label for="Contact">WhatsApp/Telegram:</label>
+            <input type="tel" id="Contact" name="contact" value="">
+        </div>
+
+        <div class="regulation">
+            <h4 class="regulations">REGULATIONS</h4>
+            <p><strong>1. PROHIBITED</strong></p>
+            <p>1-1. We will call the police immediately if a guest uses or carries drugs inside our property. (*Applies to all guests)</p>
+            <p>1-2. Personal services for a fee and commercial activities are prohibited within Onederz. (*Applies to all guests)</p>
+            <p>1-3. Smoking inside our bedroom or bathrooms could result in a $50 fine. (*Applies to all guests)</p>
+            <p>1-4. Having sex inside dormitory/shared bathrooms/social spaces could result in a $50 fine. (*ONLY applies to Dormitory Room)</p>
+            <p>1-5. Eating or drinking in the room is prohibited (drinking water is fine). (*ONLY applies to Dormitory Room)</p>
+            <p>1-6. Non-registered persons cannot stay inside the room. All persons who stay in our rooms need to have their Passport or ID Card scanned.</p>
+
+            <p><strong>2. CHECK OUT</strong></p>
+            <p>Check-out time is 12:00 noon. Late check-out will cost you 50% of the bed rate.</p>
+
+            <p><strong>3. EXTENSION</strong></p>
+            <p>If you want to extend your stay, please inform us one day in advance.</p>
+
+            <p><strong>4. VALUABLES</strong></p>
+            <p>Onederz is not responsible for any loss or damage to your property.</p>
+
+            <p><strong>5. PROPERTIES</strong></p>
+            <p>In case of loss or damage to our property, you will be charged the full cost to replace or repair it.</p>
+
+            <p><strong>6. QUIET HOURS</strong></p>
+            <p>Please be quiet around the guest rooms after 10 PM, as other guests may be sleeping.</p>
+
+            <p><strong>7. OUR RIGHT</strong></p>
+            <p>If guests repeatedly break our rules or harass others, we reserve the right to ask them to leave.</p>
+
+            <div class="agree-law">
+                <div class="agree-text">
+                    <p><strong>I agree with these regulations and Cambodian laws.</strong></p>
+                </div>
+                <div class="signature">
+                    <p><strong>Signature</strong></p>
+                    <canvas id="signature-pad" width="400" height="150"></canvas><br>
+                    <button type="button" onclick="clearSignature()" class="capture-hide">Clear</button>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <div class="staff-info">
+
+        <div class="staff-enter">
+            <div class="check-box">
+                <div>
+                    <input type="checkbox" id="PrivateWing">
+                    <label for="PrivateWing">Private Wing</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="DormWing">
+                    <label for="DormWing">Dorm Wing</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="GardenWing">
+                    <label for="GardenWing">Garden Wing</label>
+                </div>
+            </div>
+            <div class="room-type">
+                <div>
+                    <label for="RoomNo">ROOM NO.</label><br>
+                    <input type="text" id="RoomNo" style="text-transform: uppercase;">
+                </div>
+                <div>
+                    <label for="BedNo">BED No.</label><br>
+                    <input type="text" id="BedNo" style="text-transform: uppercase;">
+                </div>
+                <div class="nog">
+                    <label for="NumberOfGuests">NUMBER OF GUESTS.</label><br>
+                    <input class="number-of-guest" id="NumberOfGuests" type="number" style="text-transform: uppercase;">
+                </div>
+            </div>
+            <div class="room-type">
+                <div>
+                    <label for="check-in">CHECK IN</label><br>
+                    <input type="date" id="check-in" hidden>
+                    <input type="text" id="check-in-display" readonly placeholder="Select date" onclick="document.getElementById('check-in').showPicker()">
+                </div>
+                <div>
+                    <label for="check-out">CHECK OUT</label><br>
+                    <input type="date" id="check-out" hidden>
+                    <input type="text" id="check-out-display" readonly placeholder="Select date" onclick="document.getElementById('check-out').showPicker()">
+                </div>
+                <div class="nog">
+                    <label for="number-of-night">NUMBER OF NIGHTS</label><br>
+                    <input class="number-of-night" type="number" id="number-of-night" readonly>
+                </div>
+            </div>
+
+            <div class="room-price">
+                <div>
+                    <div>
+                        <label for="total-room-price">⚫ TOTAL ROOM/BED PRICE</label>
+                        <div class="under-line"><span>$</span>
+                        <input type="number" name="room-price" id="total-room-price" class="price-room"></div>
+                    </div>
+                    <div>
+                        <label for="key-deposit">⚫ KEY DEPOSIT (Cash only)</label>
+                        <div class="under-line"><span class="deposit">$ 5  &nbsp;✕</span>
+                        <input type="number" name="key-qty" id="key-qty" class="total-key"> <span>=</span>
+                        <input type="text" class="key-price" id="key-deposit" readonly></div>
+                    </div>
+                </div>
+                <div class="arrow-total"></div>
+                <div class="tp">
+                    <label for="total">TOTAL</label>
+                    <input class="total-price" type="text" id="total" readonly>
+                </div>
+            </div>
+        </div>
+        
+        <div class="paypent">
+            <div>
+                <span>PAYMENT</span>
+                <div>
+                    <input type="checkbox" id="cash">
+                    <label for="cash">CASH</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="card">
+                    <label for="card">CARD</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="aba">
+                    <label for="aba">ABA</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="notyet">
+                    <label for="notyet">NOT YET</label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="detail">
+            <div class="line1">
+                <div>
+                    <label for="check-in-time">- Check IN at</label>
+                    <input type="time" id="check-in-time" hidden>
+                    <input type="text" id="check-in-time-display" readonly placeholder="--  /  --  AM/PM" 
+                           onclick="document.getElementById('check-in-time').showPicker()">
+                </div>
+                <div>
+                    <input type="checkbox" id="passport">
+                    <label for="passport">PASSPORT</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="idcard">
+                    <label for="idcard">ID CARD (Khmer)</label>
+                </div>
+                <div>
+                    <input type="checkbox" id="iddeposit">
+                    <label for="iddeposit">PASSPORT/ID CARD Deposit</label>
+                </div>
+            </div>
+            <div class="line2">
+                <label for="padlock">- Pad Lock</label>
+                <input type="text" id="padlock">
+            </div>
+            <div class="line3">
+                <label for="staffname">Staff Name</label>
+                <input type="text" id="staffname">
+            </div>
+        </div>
+        </div>
+        </div>
+        <br><br>
+        <input type="submit" value="Submit" class="capture-hide">
+    </form>
+    
+    <button id="downloadBtn">Download as PDF</button>
+    
+    <!-- Modal for image preview -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        // Initialize jsPDF
+        const { jsPDF } = window.jspdf;
+        
+        // Signature pad functionality
+        const canvas = document.getElementById("signature-pad");
+        const ctx = canvas.getContext("2d");
+        let drawing = false;
+
+        function startDraw(x, y) {
+            drawing = true;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+
+        function draw(x, y) {
+            if (!drawing) return;
+            ctx.lineWidth = 2;
+            ctx.lineCap = "round";
+            ctx.strokeStyle = "#0000FF";
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+
+        function stopDraw() {
+            drawing = false;
+            ctx.beginPath();
+        }
+
+        // Mouse events
+        canvas.addEventListener("mousedown", e => startDraw(e.offsetX, e.offsetY));
+        canvas.addEventListener("mousemove", e => draw(e.offsetX, e.offsetY));
+        canvas.addEventListener("mouseup", stopDraw);
+        canvas.addEventListener("mouseout", stopDraw);
+
+        // Touch events
+        canvas.addEventListener("touchstart", e => {
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches[0];
+            startDraw(touch.clientX - rect.left, touch.clientY - rect.top);
+            e.preventDefault();
+        });
+
+        canvas.addEventListener("touchmove", e => {
+            const rect = canvas.getBoundingClientRect();
+            const touch = e.touches[0];
+            draw(touch.clientX - rect.left, touch.clientY - rect.top);
+            e.preventDefault();
+        });
+
+        canvas.addEventListener("touchend", stopDraw);
+
+        // Clear signature
+        function clearSignature() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // Function to hide elements before capture
+        function hideElementsForCapture() {
+            const elementsToHide = document.querySelectorAll('.capture-hide');
+            window.captureHideElements = [];
+            
+            elementsToHide.forEach(element => {
+                window.captureHideElements.push({
+                    element: element,
+                    display: element.style.display
+                });
+                element.style.display = 'none';
+            });
+        }
+
+        // Function to restore elements after capture
+        function restoreElementsAfterCapture() {
+            if (window.captureHideElements) {
+                window.captureHideElements.forEach(item => {
+                    item.element.style.display = item.display;
+                });
+            }
+        }
+
+        // Date calculations
+        const checkIn = document.getElementById('check-in');
+        const checkOut = document.getElementById('check-out');
+        const checkInDisplay = document.getElementById('check-in-display');
+        const checkOutDisplay = document.getElementById('check-out-display');
+        const numberOfNights = document.getElementById('number-of-night');
+
+        function formatDate(date) {
+            const options = { day: '2-digit', month: 'short', year: 'numeric' };
+            return date.toLocaleDateString('en-GB', options).replace(/ /g, '-').toUpperCase();
+        }
+
+        function calculateNights() {
+            const startDate = new Date(checkIn.value);
+            const endDate = new Date(checkOut.value);
+
+            if (checkIn.value) {
+                checkInDisplay.value = formatDate(startDate);
+            }
+            if (checkOut.value) {
+                checkOutDisplay.value = formatDate(endDate);
+            }
+
+            if (checkIn.value && checkOut.value && endDate > startDate) {
+                const diffTime = endDate - startDate;
+                const diffDays = diffTime / (1000 * 60 * 60 * 24);
+                numberOfNights.value = diffDays;
+            } else {
+                numberOfNights.value = '';
+            }
+        }
+
+        // Auto set today's date for Check-in when page loads
+        window.addEventListener("load", () => {
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            const todayStr = `${yyyy}-${mm}-${dd}`;
+
+            checkIn.value = todayStr;
+            checkInDisplay.value = formatDate(today);
+        });
+
+        checkIn.addEventListener('change', calculateNights);
+        checkOut.addEventListener('change', calculateNights);
+
+        // Price calculations
+        const priceRoom = document.querySelector('.price-room');
+        const totalKey = document.querySelector('.total-key');
+        const keyPrice = document.querySelector('.key-price');
+        const totalPrice = document.querySelector('.total-price');
+
+        const KEY_DEPOSIT_AMOUNT = 5;
+
+        function formatNumber(value) {
+            return Number(value) % 1 === 0 ? Number(value).toString() : Number(value).toFixed(2);
+        }
+
+        function calculatePrice() {
+            const room = parseFloat(priceRoom.value) || 0;
+            const keyQty = parseInt(totalKey.value) || 0;
+
+            const keyTotal = keyQty * KEY_DEPOSIT_AMOUNT;
+            keyPrice.value = `$ ${formatNumber(keyTotal)}`;
+
+            const total = room + keyTotal;
+            totalPrice.value = `$ ${formatNumber(total)}`;
+        }
+
+        priceRoom.addEventListener('input', calculatePrice);
+        totalKey.addEventListener('input', calculatePrice);
+
+        // Time formatting
+        const checkInTime = document.getElementById("check-in-time");
+        const display = document.getElementById("check-in-time-display");
+
+        function formatTime(value) {
+            if (!value) return "";
+            let [h, m] = value.split(":").map(Number);
+            let ampm = h >= 12 ? "PM" : "AM";
+            let hour12 = h % 12 || 12;
+            return `${hour12.toString().padStart(2,"0")}:${m.toString().padStart(2,"0")} ${ampm}`;
+        }
+
+        checkInTime.addEventListener("input", () => {
+            display.value = formatTime(checkInTime.value);
+        });
+
+        // Form submission and PDF capture
+        const form = document.getElementById('registrationForm');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const closeModal = document.getElementsByClassName('close')[0];
+
+        function forceLandscapeLayout() {
+    const resForm = document.querySelector('.res-form');
+    resForm.dataset.originalDisplay = resForm.style.display;
+    resForm.dataset.originalFlexDirection = resForm.style.flexDirection;
+    resForm.dataset.originalWidth = resForm.style.width;
+
+    resForm.style.display = 'flex';
+    resForm.style.gap = '100px';
+    resForm.style.padding = '20px';
+    resForm.style.flexDirection = 'row';
+    resForm.style.width = '1700px'; // 768 + 768 for two columns
+
+    const guestInfo = resForm.querySelector('.guest-info');
+    const staffInfo = resForm.querySelector('.staff-info');
+
+    guestInfo.style.flex = 'none';
+    guestInfo.style.width = '768px';
+    staffInfo.style.flex = 'none';
+    staffInfo.style.width = '760px';
+}
+function restoreLayout() {
+    const resForm = document.querySelector('.res-form');
+    resForm.style.display = resForm.dataset.originalDisplay || '';
+    resForm.style.flexDirection = resForm.dataset.originalFlexDirection || '';
+    resForm.style.width = resForm.dataset.originalWidth || '';
+
+    const guestInfo = resForm.querySelector('.guest-info');
+    const staffInfo = resForm.querySelector('.staff-info');
+
+    guestInfo.style.flex = '';
+    guestInfo.style.width = '';
+    staffInfo.style.flex = '';
+    staffInfo.style.width = '';
+}
+
+
+        form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    hideElementsForCapture();
+    forceLandscapeLayout(); // force two-column layout
+
+    html2canvas(form, {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: "#ffffff",
+    scrollY: -window.scrollY,
+}).then(function(canvas) {
+    restoreElementsAfterCapture();
+    restoreLayout();
+
+    const imgData = canvas.toDataURL('image/jpeg', 1.0);
+
+    const pdf = new jsPDF('l', 'mm', 'a4');
+    const pageWidth = 297; // A4 landscape width
+    const pageHeight = 210;
+
+    const imgProps = pdf.getImageProperties(imgData);
+
+    // Scale to fit width of page
+    const pdfWidth = pageWidth;
+    const pdfHeight = (imgProps.height * pdfWidth) / imgProps.width;
+
+    pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight);
+
+    modalImg.src = imgData;
+    modal.style.display = 'block';
+
+    downloadBtn.onclick = function() {
+        pdf.save('onederz-registration-form.pdf');
+    };
+    downloadBtn.style.display = 'block';
+
+
+    }).catch(function(error) {
+        restoreElementsAfterCapture();
+        restoreLayout();
+        console.error(error);
+    });
+});
+
+        
+        // Close the modal
+        closeModal.onclick = function() {
+            modal.style.display = 'none';
+        };
+
+        // Close modal if clicked outside the image
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        };
+    </script>
+</body>
+</html>
